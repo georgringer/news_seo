@@ -22,7 +22,7 @@
         "source": "https://github.com/georgringer/news_seo"
     },
     "require": {
-        "php": ">= 8.2 < 8.6",
+        "php": ">= 8.2 < 8.7",
         "georgringer/news": "^13 || ^14",
         "typo3/cms-core": "^13.4.29 || ^14.3",
         "typo3/cms-frontend": "^13.4.29 || ^14.3",
