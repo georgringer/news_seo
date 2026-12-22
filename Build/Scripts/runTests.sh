@@ -229,12 +229,13 @@ Options:
             - 13: use TYPO3 v13 (default)
             - 14: use TYPO3 v14
 
-    -p <8.2|8.3|8.4|8.5>
+    -p <8.2|8.3|8.4|8.5|8.6>
         Specifies the PHP minor version to be used
             - 8.2: use PHP 8.2
             - 8.3: use PHP 8.3
             - 8.4: use PHP 8.4
             - 8.5: use PHP 8.5
+            - 8.6: use PHP 8.6
 
     -e "<phpunit options>"
         Only with -s docsGenerate|functional|unit
@@ -357,7 +358,7 @@ while getopts "a:b:s:d:i:p:e:t:xy:nhu" OPT; do
             ;;
         p)
             PHP_VERSION=${OPTARG}
-            if ! [[ ${PHP_VERSION} =~ ^(8.2|8.3|8.4|8.5)$ ]]; then
+            if ! [[ ${PHP_VERSION} =~ ^(8.2|8.3|8.4|8.5|8.6)$ ]]; then
                 INVALID_OPTIONS+=("-p ${OPTARG}")
             fi
             ;;
@@ -507,7 +508,7 @@ case ${TEST_SUITE} in
               # georgringer/news is deliberately not pinned here. The root
               # constraint is ^13 || ^14 and news 14 still supports TYPO3 13.4,
               # so highest resolves to news 14. That is also the only news
-              # major that runs on PHP 8.5, since news 13 declares
+              # major that runs on PHP 8.5 and 8.6, since news 13 declares
               # php >= 8.1 and < 8.5.
               composer require --no-ansi --no-interaction --no-progress --no-install \
                 typo3/cms-core:^13.4 \
